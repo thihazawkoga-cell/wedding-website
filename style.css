@@ -278,3 +278,726 @@ iframe {
         font-size: 15px;
     }
 }
+
+/* Luxury Wedding Envelope */
+
+#envelope-screen {
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    background: radial-gradient(
+        ellipse,
+        #fffdf8,
+        #e8d7b9
+    );
+    transition: opacity 1s ease;
+}
+
+.envelope-subtitle {
+    color: #987344;
+    font-size: 14px;
+    letter-spacing: 5px;
+    margin-bottom: 50px;
+}
+
+.wedding-envelope {
+    position: relative;
+    width: 300px;
+    max-width: 85vw;
+    height: 200px;
+    perspective: 1000px;
+    background: #d5bd90;
+    box-shadow: 0 15px 40px #98734440;
+}
+
+.envelope-letter {
+    position: absolute;
+    top: 10px;
+    left: 5%;
+    width: 90%;
+    height: 90%;
+    background: #fffdf8;
+    border: 1px solid #c9a96e;
+    box-sizing: border-box;
+    text-align: center;
+    color: #987344;
+    padding-top: 15px;
+    transition: transform 1s ease;
+    z-index: 1;
+}
+
+.envelope-letter h2 {
+    font-family: Georgia, serif;
+    font-style: italic;
+    font-size: 25px;
+}
+
+.envelope-letter span {
+    font-size: 30px;
+}
+
+.envelope-front {
+    position: absolute;
+    inset: 0;
+    background: #e5d2ad;
+    clip-path: polygon(
+        0 0, 50% 55%, 100% 0,
+        100% 100%, 0 100%
+    );
+    z-index: 2;
+}
+
+.envelope-flap {
+    position: absolute;
+    inset: 0;
+    background: #c9a96e;
+    clip-path: polygon(
+        0 0, 100% 0, 50% 65%
+    );
+    transform-origin: top;
+    transition: transform 0.8s ease;
+    z-index: 3;
+}
+
+.envelope-seal {
+    position: absolute;
+    top: 47%;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    background: linear-gradient(
+        135deg, #d4af37, #987344
+    );
+    color: white;
+    display: grid;
+    place-items: center;
+    font-size: 28px;
+    box-shadow: 0 4px 10px #0003;
+    z-index: 4;
+    transition: opacity 0.3s;
+}
+
+#envelope-screen button {
+    margin-top: 40px;
+    padding: 15px 30px;
+    border: none;
+    border-radius: 30px;
+    background: #a37a33;
+    color: white;
+    font-size: 16px;
+    cursor: pointer;
+}
+
+.wedding-envelope.open .envelope-flap {
+    transform: rotateX(180deg);
+    z-index: 0;
+}
+
+.wedding-envelope.open .envelope-letter {
+    transform: translateY(-100px);
+}
+
+.wedding-envelope.open .envelope-seal {
+    opacity: 0;
+}
+
+#envelope-screen.fade-out {
+    opacity: 0;
+    pointer-events: none;
+}
+
+
+/* Romantic Falling Flowers */
+
+#flower-container {
+    position: fixed;
+    inset: 0;
+    overflow: hidden;
+    pointer-events: none;
+    z-index: 9998;
+}
+
+.falling-flower {
+    position: absolute;
+    top: -50px;
+    animation: flowerFall linear forwards;
+    pointer-events: none;
+    will-change: transform;
+}
+
+@keyframes flowerFall {
+
+    0% {
+        transform: translateY(-50px)
+                   rotate(0deg);
+        opacity: 0;
+    }
+
+    10% {
+        opacity: 0.9;
+    }
+
+    50% {
+        transform: translateY(50vh)
+                   translateX(40px)
+                   rotate(180deg);
+    }
+
+    100% {
+        transform: translateY(110vh)
+                   translateX(-40px)
+                   rotate(360deg);
+        opacity: 0;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    #flower-container {
+        display: none;
+    }
+}
+
+/* Luxury Bride and Groom Section */
+
+.couple-information {
+    max-width: 850px;
+    margin: 40px auto;
+    padding: 35px 20px;
+    background: #fffaf0;
+    border: 1px solid #d4af77;
+    border-radius: 20px;
+    text-align: center;
+    color: #987344;
+    box-shadow: 0 10px 30px #98734420;
+    box-sizing: border-box;
+}
+
+.gold-subtitle {
+    letter-spacing: 4px;
+    font-size: 13px;
+    color: #b99a60;
+}
+
+.wedding-heading {
+    font-size: 25px;
+    line-height: 1.8;
+    margin: 20px 0 30px;
+}
+
+.couple-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+}
+
+.person-card {
+    min-width: 0;
+    padding: 10px;
+}
+
+.person-card img {
+    width: 100%;
+    max-width: 240px;
+    aspect-ratio: 3 / 4;
+    object-fit: cover;
+    border-radius: 120px 120px 15px 15px;
+    border: 3px solid #d4af77;
+    box-sizing: border-box;
+    box-shadow: 0 8px 20px #98734425;
+}
+
+.person-card h2 {
+    font-size: 22px;
+    color: #806033;
+    overflow-wrap: anywhere;
+}
+
+.person-card p {
+    font-size: 15px;
+    line-height: 1.8;
+}
+
+.wedding-heart {
+    font-size: 45px;
+    color: #c9a96e;
+    margin: 20px;
+}
+
+.invitation-message {
+    font-size: 17px;
+    line-height: 2.2;
+    padding: 15px;
+    border-top: 1px solid #d8c5a1;
+}
+
+.forever-text {
+    font-family: Georgia, serif;
+    font-size: 24px;
+    font-style: italic;
+    color: #b99a60;
+}
+
+@media (max-width: 600px) {
+
+    .couple-information {
+        margin: 20px 10px;
+        padding: 25px 12px;
+    }
+
+    .couple-grid {
+        gap: 8px;
+    }
+
+    .person-card {
+        padding: 5px;
+    }
+
+    .person-card h2 {
+        font-size: 18px;
+    }
+
+    .person-card p {
+        font-size: 13px;
+    }
+
+    .wedding-heading {
+        font-size: 21px;
+    }
+}
+
+/* Luxury Wedding Photo Gallery */
+
+.wedding-gallery {
+    max-width: 850px;
+    margin: 40px auto;
+    padding: 30px 15px;
+    background: #fffaf0;
+    border: 1px solid #d4af77;
+    border-radius: 20px;
+    text-align: center;
+    color: #987344;
+    box-sizing: border-box;
+}
+
+.wedding-gallery h2 {
+    font-family: Georgia, serif;
+    font-size: 32px;
+    color: #987344;
+}
+
+.gallery-decoration {
+    color: #c9a96e;
+    font-size: 20px;
+}
+
+.gallery-slider {
+    position: relative;
+    overflow: hidden;
+    border-radius: 15px;
+    border: 3px solid #d4af77;
+    box-shadow: 0 8px 25px #98734430;
+}
+
+#gallery-photo {
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+    display: block;
+}
+
+.gallery-fade {
+    animation: galleryFade 0.8s ease;
+}
+
+@keyframes galleryFade {
+    from {
+        opacity: 0.3;
+    }
+
+    to {
+        opacity: 1;
+    }
+}
+
+.gallery-prev,
+.gallery-next {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    background: #00000055;
+    color: white;
+    border: none;
+    border-radius: 50%;
+    width: 42px;
+    height: 42px;
+    font-size: 20px;
+    cursor: pointer;
+}
+
+.gallery-prev {
+    left: 10px;
+}
+
+.gallery-next {
+    right: 10px;
+}
+
+#gallery-dots {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    margin-top: 20px;
+}
+
+.gallery-dot {
+    width: 11px;
+    height: 11px;
+    padding: 0;
+    border: none;
+    border-radius: 50%;
+    background: #dfd1b8;
+    cursor: pointer;
+}
+
+.gallery-dot.active {
+    background: #a88b58;
+}
+
+.gallery-message {
+    font-family: Georgia, serif;
+    font-style: italic;
+    font-size: 19px;
+    color: #b99a60;
+}
+
+@media (max-width: 600px) {
+
+    .wedding-gallery {
+        margin: 20px 10px;
+    }
+
+    .wedding-gallery h2 {
+        font-size: 26px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    .gallery-fade {
+        animation: none;
+    }
+}
+
+/* Luxury Wedding Location */
+
+.wedding-location {
+    max-width: 850px;
+    margin: 40px auto;
+    padding: 30px 20px;
+    background: #fffaf0;
+    border: 1px solid #d4af77;
+    border-radius: 20px;
+    text-align: center;
+    color: #987344;
+    box-sizing: border-box;
+    box-shadow: 0 10px 30px #98734420;
+}
+
+.wedding-location h2 {
+    font-family: Georgia, serif;
+    font-size: 32px;
+    color: #987344;
+}
+
+.location-decoration {
+    color: #c9a96e;
+    font-size: 20px;
+}
+
+.venue-photo {
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    object-fit: cover;
+    border-radius: 15px;
+    border: 2px solid #d4af77;
+    box-sizing: border-box;
+}
+
+.wedding-location h3 {
+    font-size: 24px;
+    margin-top: 25px;
+    color: #806033;
+}
+
+.venue-address {
+    font-size: 16px;
+    line-height: 2;
+    margin-bottom: 25px;
+}
+
+.wedding-map {
+    overflow: hidden;
+    border: 2px solid #d4af77;
+    border-radius: 15px;
+}
+
+.wedding-map iframe {
+    display: block;
+    width: 100%;
+    height: 300px;
+    border: none;
+}
+
+.direction-button {
+    display: inline-block;
+    margin-top: 25px;
+    padding: 15px 35px;
+    background: linear-gradient(
+        135deg, #c9a96e, #987344
+    );
+    color: white;
+    border-radius: 30px;
+    text-decoration: none;
+    font-size: 16px;
+    transition: transform 0.3s;
+    box-shadow: 0 5px 15px #98734430;
+}
+
+.direction-button:hover {
+    transform: translateY(-3px);
+}
+
+@media (max-width: 600px) {
+
+    .wedding-location {
+        margin: 20px 10px;
+        padding: 25px 15px;
+    }
+
+    .wedding-location h2 {
+        font-size: 26px;
+    }
+
+    .wedding-map iframe {
+        height: 250px;
+    }
+}
+
+/* Luxury Wedding Timeline */
+
+.wedding-schedule {
+    max-width: 850px;
+    margin: 40px auto;
+    padding: 35px 20px;
+    background: #fffaf0;
+    border: 1px solid #d4af77;
+    border-radius: 20px;
+    text-align: center;
+    color: #987344;
+    box-sizing: border-box;
+    box-shadow: 0 10px 30px #98734420;
+}
+
+.wedding-schedule h2 {
+    font-family: Georgia, serif;
+    font-size: 32px;
+    color: #987344;
+}
+
+.timeline-decoration {
+    color: #c9a96e;
+    font-size: 20px;
+}
+
+.wedding-timeline {
+    max-width: 550px;
+    margin: 35px auto;
+    text-align: left;
+}
+
+.timeline-item {
+    position: relative;
+    display: flex;
+    align-items: flex-start;
+    gap: 20px;
+    padding-bottom: 35px;
+}
+
+.timeline-item:not(:last-child)::before {
+    content: "";
+    position: absolute;
+    top: 50px;
+    bottom: 0;
+    left: 29px;
+    width: 2px;
+    background: #d4af77;
+}
+
+.timeline-icon {
+    position: relative;
+    flex-shrink: 0;
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    background: #f1e5cc;
+    border: 2px solid #d4af77;
+    display: grid;
+    place-items: center;
+    font-size: 27px;
+    box-sizing: border-box;
+    z-index: 1;
+}
+
+.timeline-content {
+    flex: 1;
+    padding: 15px;
+    background: #ffffff;
+    border: 1px solid #e8d7b9;
+    border-radius: 12px;
+    box-shadow: 0 5px 15px #98734410;
+}
+
+.timeline-content span {
+    font-size: 14px;
+    font-weight: bold;
+    color: #a88b58;
+    letter-spacing: 1px;
+}
+
+.timeline-content h3 {
+    margin: 8px 0;
+    font-family: Georgia, serif;
+    font-size: 22px;
+    color: #806033;
+}
+
+.timeline-content p {
+    font-size: 15px;
+    line-height: 1.8;
+    margin: 5px 0;
+}
+
+.timeline-message {
+    font-family: Georgia, serif;
+    font-style: italic;
+    font-size: 20px;
+    color: #b99a60;
+    border-top: 1px solid #d4af77;
+    padding-top: 20px;
+}
+
+@media (max-width: 600px) {
+
+    .wedding-schedule {
+        margin: 20px 10px;
+        padding: 25px 12px;
+    }
+
+    .wedding-schedule h2 {
+        font-size: 26px;
+    }
+
+    .timeline-item {
+        gap: 12px;
+    }
+
+    .timeline-icon {
+        width: 50px;
+        height: 50px;
+        font-size: 23px;
+    }
+
+    .timeline-item:not(:last-child)::before {
+        left: 24px;
+    }
+
+    .timeline-content h3 {
+        font-size: 18px;
+    }
+
+    .timeline-content p {
+        font-size: 13px;
+    }
+}
+
+/* Floating Wedding Music Button */
+
+#music-control {
+    position: fixed;
+    bottom: 25px;
+    right: 25px;
+    width: 58px;
+    height: 58px;
+    border-radius: 50%;
+    border: 2px solid #fff3d4;
+    background: linear-gradient(
+        135deg,
+        #d4af77,
+        #987344
+    );
+    color: white;
+    font-size: 27px;
+    padding: 0;
+    cursor: pointer;
+    display: grid;
+    place-items: center;
+    box-shadow: 0 5px 20px #98734460;
+    z-index: 9997;
+}
+
+#music-control.playing {
+    animation: weddingMusicSpin
+               4s linear infinite;
+}
+
+@keyframes weddingMusicSpin {
+
+    from {
+        transform: rotate(0deg);
+    }
+
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+@media (max-width: 600px) {
+
+    #music-control {
+        width: 50px;
+        height: 50px;
+        right: 15px;
+        bottom: 20px;
+        font-size: 23px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    #music-control.playing {
+        animation: none;
+    }
+}
+
+/* Scroll reveal: content stays visible even if JavaScript is unavailable. */
+.wedding-reveal-active {
+    animation: weddingSectionReveal 1.2s ease-out both;
+}
+@keyframes weddingSectionReveal {
+    from { opacity: 0.15; transform: translateY(35px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+.person-card img, .venue-photo { transition: transform 0.6s ease; }
+@media (hover: hover) {
+    .person-card img:hover, .venue-photo:hover { transform: scale(1.03); }
+}
+@media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    .wedding-reveal-active { animation: none; }
+}
