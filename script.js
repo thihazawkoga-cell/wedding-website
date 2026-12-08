@@ -158,11 +158,11 @@ setInterval(createFlower, 450);
 // Wedding Photo Slideshow
 
 const weddingPhotos = [
-    "photo1.png",
-    "photo2.png",
-    "photo3.png",
-    "photo4.png",
-    "photo5.png"
+    "images/photo1.png",
+    "images/photo2.png",
+    "images/photo3.png",
+    "images/photo4.png",
+    "images/photo5.png"
 ];
 
 let currentPhoto = 0;
